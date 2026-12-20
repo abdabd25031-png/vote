@@ -118,7 +118,7 @@ no.addEventListener('pointerdown', flee);
 no.addEventListener('mouseenter', flee);
 no.addEventListener('click', e => e.preventDefault());
 const done = document.getElementById('done'), ballot = document.getElementById('ballot'), turn = document.getElementById('turn');
-const TOPIC = 'uob-ai-vote-b979808f99';
+const NS = 'uobaivote-b979808f99';
 const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
 let dev = store.get('vdev'); if (!dev){ dev = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set('vdev', dev); }
 const sent = document.getElementById('sent');
@@ -126,7 +126,7 @@ async function send(c){
   sent.className = 'sent'; sent.textContent = '⏳ جارِ إرسال صوتك…';
   for (let i = 0; i < 3; i++){
     try {
-      const r = await fetch('https://ntfy.sh/' + TOPIC, {method:'POST', body: JSON.stringify({k:'uobvote', c, id: dev})});
+      const r = await fetch('https://abacus.jasoncameron.dev/hit/' + NS + '/c' + c);
       if (r.ok){ store.set('voted', String(c)); sent.className = 'sent ok'; sent.textContent = '✔ وصل صوتك إلى شاشة العرض'; return; }
     } catch(e){}
     await new Promise(r => setTimeout(r, 1500));
